@@ -35,7 +35,7 @@ jobs:
       - name: Aqua Security Trivy Scan
         uses: aquasecurity/trivy-action@v0.35.0
         with:
-          image-ref: 'student-api:${{ github.sha }}'
+          image-ref: 'ousl-lab-api:${{ github.sha }}'
           format: 'table'
           exit-code: '0'
           severity: 'CRITICAL'
