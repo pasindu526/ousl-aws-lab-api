@@ -27,10 +27,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: chmod +x mvnw && ./mvnw verify sonar:sonar -Dsonar.projectKey=student-service || true
+        run: chmod +x mvnw && ./mvnw verify sonar:sonar -Dsonar.projectKey=pasindu526_ousl-aws-lab-api || true
 
       - name: Build Container
-        run: docker build -t student-api:${{ github.sha }} .
+        run: docker build -t ousl-lab-api:${{ github.sha }} .
 
       - name: Aqua Security Trivy Scan
         uses: aquasecurity/trivy-action@v0.35.0
@@ -55,5 +55,5 @@ jobs:
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         run: |
-          docker tag student-api:${{ github.sha }} $ECR_REGISTRY/student-api:${{ github.sha }}
-          docker push $ECR_REGISTRY/student-api:${{ github.sha }}
+          docker tag ousl-lab-api:${{ github.sha }} $ECR_REGISTRY/ousl-lab-api:${{ github.sha }}
+          docker push $ECR_REGISTRY/ousl-lab-api:${{ github.sha }}
